@@ -169,7 +169,7 @@ function startFlights(globe, box) {
   box.addEventListener('pointerdown', e => { press = e.isPrimary ? [e.clientX, e.clientY] : null; }, true);
   addEventListener('pointerup', e => {
     if (press && e.isPrimary && Math.hypot(e.clientX - press[0], e.clientY - press[1]) < 6) {
-      pick(nearest(e.clientX, e.clientY, e.pointerType === 'mouse' ? 14 : 26));
+      pick(e.taken ? null : nearest(e.clientX, e.clientY, e.pointerType === 'mouse' ? 14 : 26));
     }
     press = null;
   }, true);

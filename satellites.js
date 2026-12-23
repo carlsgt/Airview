@@ -9,8 +9,8 @@ function startSatellites(globe, box) {
   const POINTS = 180;        // dots joined up to draw each orbit
 
   const $ = id => document.getElementById(id);
-  const canvas = $('satellite-layer'), pen = canvas.getContext('2d');
-  const panel = $('satellites'), toggle = $('show-satellites'), note = $('satellite-note'), card = $('satellite-card');
+  const canvas = $('satellites'), pen = canvas.getContext('2d');
+  const on = $('satellites-on'), note = $('satellite-note'), card = $('satellite-card');
   const EARTH = 6371; // km
   let satellites = [], updated = 0, picked = null, scale = 1;
 
@@ -48,12 +48,15 @@ function startSatellites(globe, box) {
     } catch (error) {
       console.error(error);
     }
-    $('count-satellites').textContent = satellites.length || '';
+    describe();
+  };
+
+  // Says something only when there is a problem, to keep the panel short.
+  const describe = () => {
     const old = Date.now() / 1000 - updated > STALE;
-    note.hidden = satellites.length > 0 && !old;
     note.textContent = !satellites.length ? 'Satellites could not load. Reload the page to try again.'
-      : `Orbits are from ${new Date(updated * 1000).toLocaleDateString()}, so positions may be off.`;
-    panel.hidden = false;
+      : `Satellite orbits are from ${new Date(updated * 1000).toLocaleDateString()}, so positions may be off.`;
+    note.hidden = !on.checked || (satellites.length > 0 && !old);
   };
 
   const resize = () => {
@@ -83,7 +86,7 @@ function startSatellites(globe, box) {
     pen.setTransform(scale, 0, 0, scale, 0, 0);
     pen.clearRect(0, 0, innerWidth, innerHeight);
     for (const s of satellites) s.x = null;
-    if (!toggle.checked || !satellites.length) return;
+    if (!on.checked) return;
 
     const camera = globe.camera(), radius = globe.getGlobeRadius();
     camera.updateMatrixWorld();
@@ -132,9 +135,12 @@ function startSatellites(globe, box) {
       icon(s.x, s.y, s === picked ? 26 : 20);
       pen.lineWidth = 4;
       pen.strokeStyle = '#02040c';
-      pen.strokeText(s.name, s.x + 15, s.y);
+      const fits = s.x + 19 + pen.measureText(s.name).width < innerWidth; // else name it on the left
+      pen.textAlign = fits ? 'left' : 'right';
+      const nameX = s.x + (fits ? 15 : -15);
+      pen.strokeText(s.name, nameX, s.y);
       pen.fillStyle = s === picked ? '#fff' : COLOR;
-      pen.fillText(s.name, s.x + 15, s.y);
+      pen.fillText(s.name, nameX, s.y);
     }
   };
 
@@ -178,7 +184,10 @@ function startSatellites(globe, box) {
   });
   $('satellite-close').addEventListener('click', () => pick(null));
   addEventListener('keydown', e => { if (e.key === 'Escape') pick(null); });
-  toggle.addEventListener('change', () => { if (!toggle.checked) pick(null); });
+  on.addEventListener('change', () => {
+    if (!on.checked) pick(null);
+    describe();
+  });
 
   addEventListener('resize', resize);
   resize();

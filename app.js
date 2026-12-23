@@ -87,6 +87,7 @@
         status.hidden = true;
         $('controls').hidden = false;
         $('panel').hidden = false;
+        startSatellites(globe, box); // first, so a press on a satellite wins over a plane under it
         startFlights(globe, box);
       });
     globe.lights().forEach(light => { light.intensity *= 1.7; }); // default is a bit dim

@@ -7,16 +7,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#02040c">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=B612:wght@400;700&display=swap">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 <canvas id="stars" aria-hidden="true"></canvas>
 <main id="globe" tabindex="0" role="application" aria-label="Globe. Use the arrow keys to turn it, plus and minus to zoom."></main>
 <canvas id="planes" aria-hidden="true"></canvas>
+<canvas id="satellites" aria-hidden="true"></canvas>
 <h1>Airview</h1>
 <div id="panel" hidden>
 <div id="layers" role="group" aria-label="What to show">
   <label><input id="planes-on" type="checkbox" checked>Planes</label>
+  <label><input id="satellites-on" type="checkbox" checked>Satellites</label>
 </div>
 <fieldset id="flights">
   <legend>Flights</legend>
@@ -25,12 +27,19 @@
   <label class="near"><input type="radio" name="kind" value="w"><span>Within a continent</span><b id="count-w"></b></label>
   <p id="flight-note" role="status"></p>
 </fieldset>
+<p id="satellite-note" role="status" hidden></p>
 </div>
-<section id="flight-card" aria-live="polite" hidden>
+<section id="flight-card" class="card" aria-live="polite" hidden>
   <h2 id="flight-name"></h2>
   <p id="flight-route"></p>
   <p id="flight-facts"></p>
   <button id="flight-close" type="button" aria-label="Close flight details">&times;</button>
+</section>
+<section id="satellite-card" class="card" aria-live="polite" hidden>
+  <h2 id="satellite-name"></h2>
+  <p id="satellite-about"></p>
+  <p id="satellite-facts"></p>
+  <button id="satellite-close" type="button" aria-label="Close satellite details">&times;</button>
 </section>
 <p id="status" role="status">Loading the globe</p>
 <div id="controls" role="group" aria-label="Globe controls" hidden>
@@ -38,9 +47,11 @@
   <button id="zoom-in" type="button" aria-label="Zoom in">+</button>
   <button id="reset" type="button">Reset</button>
 </div>
-<footer>Imagery: NASA Blue Marble. Flights: <a href="https://adsb.lol">adsb.lol</a> (<a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a>)</footer>
+<footer>Image: NASA. Flights: <a href="https://adsb.lol">adsb.lol</a> (<a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a>). Orbits: <a href="https://celestrak.org">CelesTrak</a></footer>
 <script src="vendor/globe.gl.min.js"></script>
-<script src="flights.js?v=5"></script>
-<script src="app.js?v=5"></script>
+<script src="vendor/satellite.min.js"></script>
+<script src="satellites.js?v=6"></script>
+<script src="flights.js?v=6"></script>
+<script src="app.js?v=6"></script>
 </body>
 </html>
