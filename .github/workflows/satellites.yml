@@ -1,0 +1,41 @@
+name: Update satellites
+
+# Fetches the orbits of the page's satellites and publishes them as one file, satellites.json,
+# on the "satellites" branch, where the page reads it. Orbits change slowly, so once a day is plenty.
+on:
+  schedule:
+    - cron: '41 9 * * *'
+  workflow_dispatch:
+  push:
+    paths: [scripts/build-satellites.mjs, .github/workflows/satellites.yml]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: satellites-${{ github.ref }}
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          mkdir -p "$RUNNER_TEMP/out"
+          node scripts/build-satellites.mjs "$RUNNER_TEMP/out/satellites.json"
+          cat "$RUNNER_TEMP/out/satellites.json"
+
+      # Other branches only check that the step above works.
+      - if: github.ref == 'refs/heads/main'
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          cd "$RUNNER_TEMP/out"
+          git init --quiet --initial-branch satellites
+          git add satellites.json
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit --quiet -m 'Latest satellite orbits'
+          git push --quiet --force "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY" satellites
