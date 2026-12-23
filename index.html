@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Airview globe</title>
+<meta name="claude:search" content="A slowly spinning 3D Earth in satellite colors on a dark starry background. Drag to turn it, pinch or use the buttons to zoom, pause the spin, or reset the view. An interactive globe viewer, similar to Google Earth but much simpler.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#02040c">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=B612:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+<main id="globe" tabindex="0" role="application" aria-label="Globe. Use the arrow keys to turn it, plus and minus to zoom."></main>
+<h1>Airview</h1>
+<p id="status" role="status">Loading the globe</p>
+<div id="controls" role="group" aria-label="Globe controls" hidden>
+  <button id="spin" type="button">Pause</button>
+  <button id="zoom-out" type="button" aria-label="Zoom out">&minus;</button>
+  <button id="zoom-in" type="button" aria-label="Zoom in">+</button>
+  <button id="reset" type="button">Reset</button>
+</div>
+<footer>Imagery: NASA Blue Marble</footer>
+<script src="vendor/globe.gl.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
