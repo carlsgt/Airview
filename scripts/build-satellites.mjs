@@ -19,7 +19,7 @@ const SATELLITES = [
   { id: 25544, check: 'ISS', name: 'Space Station', about: 'International Space Station, with a crew on board' },
   { id: 48274, check: 'CSS', name: 'Tiangong', about: 'China\u2019s space station, with a crew on board' },
   { id: 20580, check: 'HST', name: 'Hubble', about: 'Hubble Space Telescope, launched in 1990' },
-  { id: 33053, check: 'FERMI', name: 'Fermi', about: 'NASA gamma-ray telescope' },
+  { id: 33053, check: 'GLAST', name: 'Fermi', about: 'NASA gamma-ray telescope' },
   { id: 39084, check: 'LANDSAT 8', name: 'Landsat 8', about: 'Photographs Earth\u2019s land for NASA and USGS' },
   { id: 49260, check: 'LANDSAT 9', name: 'Landsat 9', about: 'Photographs Earth\u2019s land for NASA and USGS' },
   { id: 25994, check: 'TERRA', name: 'Terra', about: 'NASA Earth science satellite, launched in 1999' },
