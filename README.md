@@ -16,6 +16,9 @@ Opening `index.html` directly will not work, because browsers block file loading
 
 Then open http://localhost:8000. It can also be hosted as is on GitHub Pages.
 
+When you change `app.js`, `flights.js` or `style.css`, raise the `?v=` number on all three in `index.html`.
+Otherwise browsers can mix old and new files for a while after an update.
+
 ## Flights
 
 - The filter shows all flights, intercontinental ones, or ones within a continent. Press a plane for its details.
