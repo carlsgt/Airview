@@ -94,6 +94,7 @@
       .onGlobeReady(() => {
         status.hidden = true;
         $('controls').hidden = false;
+        startFlights(globe, box);
       });
     globe.lights().forEach(light => { light.intensity *= 1.7; }); // default is a bit dim
     fitLimits();

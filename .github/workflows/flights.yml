@@ -1,0 +1,57 @@
+name: Update flights
+
+# Collects airliner positions and publishes them as one file, flights.json, on the
+# "flights" branch, where the page reads it. That branch only ever holds the latest file.
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *' # every 15 minutes; GitHub often runs these late
+  workflow_dispatch:
+  push:
+    paths: [scripts/build-flights.mjs, .github/workflows/flights.yml]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: flights-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # Routes and airports change slowly, so download them once a day.
+      - id: day
+        run: echo "day=$(date -u +%F)" >> "$GITHUB_OUTPUT"
+      - id: cache
+        uses: actions/cache@v4
+        with:
+          path: reference
+          key: reference-${{ steps.day.outputs.day }}
+      - if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p reference
+          git clone --quiet --depth 1 https://github.com/vradarserver/standing-data "$RUNNER_TEMP/standing-data"
+          mv "$RUNNER_TEMP/standing-data/routes/schema-01" reference/routes
+          curl -fsSL -o reference/airports.csv https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/airports.csv
+
+      - run: |
+          mkdir -p "$RUNNER_TEMP/out"
+          node scripts/build-flights.mjs reference "$RUNNER_TEMP/out/flights.json"
+
+      # Other branches only check that the steps above work.
+      - if: github.ref == 'refs/heads/main'
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          cd "$RUNNER_TEMP/out"
+          git init --quiet --initial-branch flights
+          git add flights.json
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit --quiet -m 'Latest flights'
+          git push --quiet --force "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY" flights
