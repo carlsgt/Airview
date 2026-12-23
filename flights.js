@@ -3,12 +3,12 @@ function startFlights(globe, box) {
   // Settings worth playing with.
   const URL = 'https://raw.githubusercontent.com/carlsgt/Airview/flights/flights.json';
   const REFRESH = 5 * 60;    // seconds between checks for a newer file
-  const STALE = 60 * 60;     // past this age, stop estimating how far planes have flown
+  const STALE = 90 * 60;     // past this age, stop estimating how far planes have flown
   const COLORS = { i: '#ffb52e', w: '#8ed6ff', u: '#b3bccb' };
 
   const $ = id => document.getElementById(id);
   const canvas = $('planes'), pen = canvas.getContext('2d');
-  const panel = $('flights'), note = $('flight-note'), card = $('flight-card');
+  const filters = $('flights'), on = $('planes-on'), note = $('flight-note'), card = $('flight-card');
   const rad = Math.PI / 180, KNOTS = 1.852 / 3600 / 6371; // knots to globe radii per second
   let planes = [], snapshot = 0, filter = 'all', picked = null, scale = 1;
 
@@ -58,7 +58,7 @@ function startFlights(globe, box) {
     const clock = when.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
     note.textContent = age() > STALE
       ? `Out of date: positions are from ${when.toLocaleDateString()} ${clock}.`
-      : `Positions from ${clock}, moved ahead by estimate. Gray planes have no known route.`;
+      : `As of ${clock}, then estimated. Gray: route not known.`;
   };
 
   const load = async () => {
@@ -66,13 +66,9 @@ function startFlights(globe, box) {
       const response = await fetch(URL, { cache: 'no-cache' });
       if (!response.ok) throw new Error(`flights: ${response.status}`);
       read(await response.json());
-      panel.hidden = false;
     } catch (error) {
       console.error(error);
-      if (!planes.length) {
-        panel.hidden = false;
-        note.textContent = 'Flights could not load. Trying again in a few minutes.';
-      }
+      if (!planes.length) note.textContent = 'Flights could not load. Trying again in a few minutes.';
     }
     if (planes.length) describe();
   };
@@ -104,7 +100,8 @@ function startFlights(globe, box) {
     requestAnimationFrame(draw);
     pen.setTransform(1, 0, 0, 1, 0, 0);
     pen.clearRect(0, 0, canvas.width, canvas.height);
-    if (!planes.length) return;
+    for (const p of planes) p.x = null; // not on screen until drawn
+    if (!on.checked) return;
 
     const camera = globe.camera(), radius = globe.getGlobeRadius();
     camera.updateMatrixWorld();
@@ -120,7 +117,6 @@ function startFlights(globe, box) {
     const size = Math.min(26, Math.max(9, 24 / height)) * scale;
 
     for (const p of planes) {
-      p.x = null;
       if (!shown(p)) continue;
       const angle = flown(p), c = Math.cos(angle), s = Math.sin(angle);
       const [a, b] = [p.start, p.ahead];
@@ -182,7 +178,11 @@ function startFlights(globe, box) {
   });
   $('flight-close').addEventListener('click', () => pick(null));
   addEventListener('keydown', e => { if (e.key === 'Escape') pick(null); });
-  panel.addEventListener('change', e => {
+  on.addEventListener('change', () => {
+    filters.hidden = !on.checked;
+    if (!on.checked) pick(null);
+  });
+  filters.addEventListener('change', e => {
     filter = e.target.value;
     if (picked && !shown(picked)) pick(null);
   });

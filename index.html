@@ -7,20 +7,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#02040c">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=B612:wght@400;700&display=swap">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 <canvas id="stars" aria-hidden="true"></canvas>
 <main id="globe" tabindex="0" role="application" aria-label="Globe. Use the arrow keys to turn it, plus and minus to zoom."></main>
 <canvas id="planes" aria-hidden="true"></canvas>
 <h1>Airview</h1>
-<fieldset id="flights" hidden>
+<div id="panel" hidden>
+<div id="layers" role="group" aria-label="What to show">
+  <label><input id="planes-on" type="checkbox" checked>Planes</label>
+</div>
+<fieldset id="flights">
   <legend>Flights</legend>
   <label><input type="radio" name="kind" value="all" checked><span>All</span><b id="count-all"></b></label>
   <label class="far"><input type="radio" name="kind" value="i"><span>Intercontinental</span><b id="count-i"></b></label>
   <label class="near"><input type="radio" name="kind" value="w"><span>Within a continent</span><b id="count-w"></b></label>
   <p id="flight-note" role="status"></p>
 </fieldset>
+</div>
 <section id="flight-card" aria-live="polite" hidden>
   <h2 id="flight-name"></h2>
   <p id="flight-route"></p>
@@ -35,7 +40,7 @@
 </div>
 <footer>Imagery: NASA Blue Marble. Flights: <a href="https://adsb.lol">adsb.lol</a> (<a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a>)</footer>
 <script src="vendor/globe.gl.min.js"></script>
-<script src="flights.js?v=3"></script>
-<script src="app.js?v=3"></script>
+<script src="flights.js?v=5"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>
