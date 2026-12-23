@@ -21,6 +21,7 @@ Otherwise browsers can mix old and new files for a while after an update.
 
 ## Flights
 
+- The Planes box turns the planes on or off.
 - The filter shows all flights, intercontinental ones, or ones within a continent. Press a plane for its details.
 - Intercontinental means the two airports are on different continents and in different countries,
   so Los Angeles to Honolulu is not intercontinental. Central America and the Caribbean count as North America.

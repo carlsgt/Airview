@@ -33,7 +33,16 @@ button:active { background: #24437c; }
 button:focus-visible { outline: 3px solid var(--ink); outline-offset: -5px; }
 #zoom-in, #zoom-out { font-size: 24px; }
 
-#flights { position: fixed; top: 60px; left: 20px; width: 236px; margin: 0; padding: 0; border: 0; }
+#panel { position: fixed; top: 60px; left: 20px; width: 260px; pointer-events: none; }
+#panel label { pointer-events: auto; }
+#layers { display: flex; gap: 2px; margin-bottom: 8px; border-radius: 14px; overflow: hidden; width: fit-content; }
+#layers label {
+  display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px;
+  background: var(--panel); font-weight: 700; cursor: pointer;
+}
+#layers input { width: 20px; height: 20px; margin: 0; accent-color: #fff; }
+#layers label:has(:focus-visible) { outline: 3px solid var(--ink); outline-offset: -5px; }
+#flights { min-width: 0; margin: 0; padding: 0; border: 0; }
 #flights legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 #flights label {
   display: flex; align-items: center; min-height: 44px; padding: 0 14px; margin-top: 2px;
@@ -50,7 +59,10 @@ button:focus-visible { outline: 3px solid var(--ink); outline-offset: -5px; }
 #flights label:has(:checked) span { color: inherit; font-weight: 700; }
 #flights label:has(:focus-visible) { outline: 3px solid var(--ink); outline-offset: -5px; }
 #flights label:has(:checked:focus-visible) { outline-color: var(--space); }
-#flight-note { margin: 8px 0 0; font-size: 13px; color: var(--soft); pointer-events: none; }
+#flight-note {
+  width: fit-content; margin: 6px 0 0; padding: 2px 8px; border-radius: 8px; background: rgb(2 4 12 / 75%);
+  font-size: 13px; color: var(--soft);
+}
 
 #flight-card {
   position: fixed; left: 20px; bottom: 52px; width: min(320px, 100vw - 40px); padding: 14px 56px 14px 16px;
@@ -72,7 +84,8 @@ footer { position: fixed; bottom: 16px; width: 100%; text-align: center; font-si
   #controls { left: auto; right: 16px; bottom: 16px; transform: none; flex-direction: column; }
   #controls button { height: 48px; width: 96px; }
   footer { left: 20px; width: auto; }
-  #flights { top: 56px; width: 212px; }
+  #panel { top: 56px; width: 212px; }
+  #layers label { min-height: 38px; padding: 0 10px; font-size: 14px; }
   #flights label { min-height: 38px; font-size: 14px; }
   #flight-card { left: auto; right: 124px; bottom: 16px; width: 270px; }
 }
