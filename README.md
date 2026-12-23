@@ -1,11 +1,11 @@
 # Airview
 
-A simple spinning globe with airline flights. A small, personal take on
+A simple globe with airline flights. A small, personal take on
 [God's Eye View](https://github.com/bilawalsidhu/gods-eye-view), written from scratch.
 
-- Drag to turn, pinch or scroll to zoom.
-- Buttons: pause or spin, zoom out, zoom in, reset.
-- The starting view, spin speed and globe size are at the top of `app.js`.
+- Drag to turn, pinch or scroll to zoom. The globe stays where you leave it.
+- Buttons: zoom out, zoom in, reset.
+- The starting view and globe size are at the top of `app.js`.
 
 ## Run it
 

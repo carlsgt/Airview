@@ -31,7 +31,6 @@ button {
 }
 button:active { background: #24437c; }
 button:focus-visible { outline: 3px solid var(--ink); outline-offset: -5px; }
-#spin { min-width: 96px; background: var(--ink); color: var(--space); }
 #zoom-in, #zoom-out { font-size: 24px; }
 
 #flights { position: fixed; top: 60px; left: 20px; width: 236px; margin: 0; padding: 0; border: 0; }
@@ -64,7 +63,7 @@ button:focus-visible { outline: 3px solid var(--ink); outline-offset: -5px; }
 
 footer a { color: inherit; pointer-events: auto; }
 footer { position: fixed; bottom: 16px; width: 100%; text-align: center; font-size: 13px; color: var(--soft); pointer-events: none; }
-@media (hover: hover) { button:hover { background: #1b3363; } #spin:hover { background: #d5def0; } }
+@media (hover: hover) { button:hover { background: #1b3363; } }
 
 @media (max-width: 860px) { #flight-card { bottom: 120px; } }
 

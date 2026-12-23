@@ -1,25 +1,17 @@
 {
   // Settings worth playing with.
   const START = { lat: 25, lng: -85 }; // where the globe faces when it opens
-  const SPIN_SPEED = 0.6;              // 1 is one full turn per minute
   const GLOBE_FILL = 0.9;              // share of the screen's short side
 
   const $ = id => document.getElementById(id);
-  const box = $('globe'), status = $('status'), spinButton = $('spin');
-  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let globe, spinning = !calm;
+  const box = $('globe'), status = $('status');
+  let globe;
 
   // Camera height (in globe radii) at which the whole globe fits this screen.
   const homeAltitude = () => {
     const halfView = Math.tan(globe.camera().fov / 2 * Math.PI / 180);
     const angle = Math.atan(GLOBE_FILL * halfView * Math.min(1, innerWidth / innerHeight));
     return 1 / Math.sin(angle) - 1;
-  };
-
-  const setSpin = on => {
-    spinning = on;
-    globe.controls().autoRotate = on;
-    spinButton.textContent = on ? 'Pause' : 'Spin';
   };
 
   const zoom = factor => {
@@ -99,10 +91,8 @@
     globe.lights().forEach(light => { light.intensity *= 1.7; }); // default is a bit dim
     fitLimits();
     globe.pointOfView({ ...START, altitude: homeAltitudeNow });
-    globe.controls().autoRotateSpeed = SPIN_SPEED;
-    setSpin(spinning);
+    globe.controls().enableDamping = false; // stay put when let go, with no glide
 
-    spinButton.addEventListener('click', () => setSpin(!spinning));
     $('zoom-in').addEventListener('click', () => zoom(0.7));
     $('zoom-out').addEventListener('click', () => zoom(1 / 0.7));
     $('reset').addEventListener('click', reset);
