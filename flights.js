@@ -3,7 +3,7 @@ function startFlights(globe, box) {
   // Settings worth playing with.
   const URL = 'https://raw.githubusercontent.com/carlsgt/Airview/flights/flights.json';
   const REFRESH = 5 * 60;    // seconds between checks for a newer file
-  const STALE = 60 * 60;     // past this age, stop estimating how far planes have flown
+  const STALE = 90 * 60;     // past this age, stop estimating how far planes have flown
   const COLORS = { i: '#ffb52e', w: '#8ed6ff', u: '#b3bccb' };
 
   const $ = id => document.getElementById(id);

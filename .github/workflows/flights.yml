@@ -4,7 +4,7 @@ name: Update flights
 # "flights" branch, where the page reads it. That branch only ever holds the latest file.
 on:
   schedule:
-    - cron: '7,22,37,52 * * * *' # every 15 minutes; GitHub often runs these late
+    - cron: '7,22,37,52 * * * *' # asks for every 15 minutes; GitHub really runs it about every 50
   workflow_dispatch:
   push:
     paths: [scripts/build-flights.mjs, .github/workflows/flights.yml]

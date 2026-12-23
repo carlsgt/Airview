@@ -24,7 +24,7 @@ Otherwise browsers can mix old and new files for a while after an update.
 - The filter shows all flights, intercontinental ones, or ones within a continent. Press a plane for its details.
 - Intercontinental means the two airports are on different continents and in different countries,
   so Los Angeles to Honolulu is not intercontinental. Central America and the Caribbean count as North America.
-- `.github/workflows/flights.yml` runs about every 15 minutes. It fetches positions from adsb.lol, matches each
+- `.github/workflows/flights.yml` asks to run every 15 minutes, but GitHub really runs it about every 50. It fetches positions from adsb.lol, matches each
   callsign to a published route, and puts the result in `flights.json` on the `flights` branch, which the page reads.
 - Between updates the page moves each plane along its last heading and speed, so positions are estimates.
 - About one plane in five has no known route. Those are gray and show only under All.
